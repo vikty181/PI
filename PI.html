@@ -1,0 +1,83 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Meu Protocolo</title>
+<meta name="claude:search" content="Checklist diário de um protocolo de corpo e mente, organizado por data, com níveis de dia, itens editáveis, diário e caderno de erros.">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#14302e;--mut:#5b7370;--line:#cfdcd8;--ac:#0f766e;--soft:#cdeae3;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c1c;--card:#162827;--ink:#e3f0ed;--mut:#93aca8;--line:#2b4341;--ac:#4fd1bd;--soft:#1d4640;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1c1c;--card:#162827;--ink:#e3f0ed;--mut:#93aca8;--line:#2b4341;--ac:#4fd1bd;--soft:#1d4640;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:16px}h1{font:600 1.9rem/1.15 Georgia,serif;margin:12px 0}h2{font:600 1.15rem Georgia,serif;margin:22px 0 6px}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+#week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}#week button{padding:6px 0;font-size:.8rem;background:linear-gradient(to top,var(--soft) var(--p),var(--card) var(--p))}#week button[aria-pressed=true]{outline:3px solid var(--ac);color:var(--ink);border-color:var(--ac)}
+label.it{display:flex;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}label.it input{width:20px;height:20px;accent-color:var(--ac);flex:none}
+label.it input:checked+span{color:var(--mut);text-decoration:line-through}
+.ed{display:flex;gap:6px;margin:4px 0}.ed input{flex:1;min-width:0}textarea{width:100%;min-height:64px}.f{display:block;margin:10px 0}.f textarea{display:block}
+progress{width:100%;height:10px;accent-color:var(--ac)}small{color:var(--mut)}details{margin:8px 0}summary{cursor:pointer;font-weight:600}.pre{white-space:pre-wrap}
+</style><body><main></main><script>
+const S=(t,a)=>[t,a.split('|')];
+const RT='Refeição (mastigação bilateral + deglutição elevada)',CHC=['Revisão espaçada (D3/D7/D15/D30 + timed recall 60s)','Estudo ativo (varredura 2min → ler com perguntas → não copiar → mapa/fluxograma)','Recuperação (fechar tudo → responder → A2 → não consultar antes de 60s)','Correção (voltar ao erro → Caderno de Erros → A1/A3)','Agrupar (mapa mental/fluxograma, A7)'].map(x=>'Ciclo CHC: '+x).join('|');
+const MAS='Massagem linfática (pescoço→clavícula, mandíbula→orelhas, bochechas→trapézio, olhos, testa)',MAN=MAS+'|Skincare matinal (limpeza + vit C + hidratante + FPS 50+)|Meditação (respiração + monitoramento aberto)|Leitura/escrita (livros complexos, resumir, ensinar)|Aeróbico (caminhada, corrida, natação, ciclismo)|Orofaciais (1ª de 2×)|Higiene bucal (escovação + língua)|Refeição (mastigação bilateral + língua no palato)';
+const TAR=RT+'|Aprender algo novo complexo (idioma, instrumento, dança, programação)|Atividade manual/criativa|Jogos de estratégia|Orofaciais (2ª de 2×)';
+const NOI='Skincare noturno (limpeza dupla + retinóide/ácido glicólico + niacinamida)|Higiene bucal completa (escova, fio, língua, enxaguante)|Massagem capilar (5 min)';
+const EVI='Evitar álcool, açúcar, ultraprocessados, óleos refinados e estresse';
+const BASE={
+bom:[S('Manhã','Água: 2–3L (começar o dia)|'+MAN+'|Mewing contínuo|Squinting contínuo'),S('Tarde',TAR+'|Respiração nasal no treino|Treino do dia|'+CHC),S('Noite',NOI+'|Hidratante nas mãos|Perfume (pulsos, não esfregar)|'+RT+'|Sono (7–9h)|'+EVI)],
+perfeito:[S('Manhã',MAN),S('Tarde',TAR+'|Vocalização (gravar, ouvir, ajustar ritmo)|'+CHC),S('Noite',NOI+'|Revisão espaçada (se não fez à tarde)|Leitura em voz alta (2 min)|Caderno de Erros atualizado (se estudou)|Diagnóstico PASS registrado (A3)|'+RT+'|Sono (7–9h)'),S('Extras','Água: 2–3L|'+EVI+'|Finanças: registrar gastos|Mewing contínuo|Squinting contínuo|Respiração nasal no treino|Treino do dia|Hidratante nas mãos|Perfume|Registrar satisfação (1–10)|Observar feedback social|Ferramentas do dia (Anki, Notion etc.)|Cartão de canais críticos visível|Vínculos: conversa profunda ou contato com a família')],
+minimo:[S('Manhã','Água: 2L|Mewing (contínuo)|Respiração nasal (contínua)|Skincare manhã (limpeza + hidratante + FPS)|Higiene bucal (escova + fio)|Pelo menos 2 refeições no dia'),S('Tarde','1 revisão espaçada (5 min)|1 leitura em voz alta (2 min, gravar)'),S('Noite','Hidratante nas mãos|Sono (7h)')],
+semana:[S('Treino (seg a sex)','Tendão: ponte, abertura, hefesto, BN pullup|All-out: 90° HSPU → squat → remada → grip')],
+sab:[S('Sábado','Treino: paralela 5× + barra fixa 5× (RP/Tensão)|Hidratante capilar|Sobrancelhas (lápis + pinça)|Esfoliação labial|Correção de erros')],
+dom:[S('Fechamento da semana','Treino: agachamento 5× + flexão lateral cervical 1× falha|Fotos de progresso|Satisfação ≥7/10|Revisão semanal|Placar preenchido|Caderno de erros revisado|Finanças: gastos da semana|1 conversa profunda|Ensinar em grupo (A6)|Ajustar canais críticos'),S('Periódicos','Pelos corporais (2/2 semanas)|Corte de cabelo (3–4 semanas)|Dentista (6 meses)|Check-up (anual)')],
+mes:[S('1º domingo do mês','Fotos comparativas|Revisão mensal (30 min)|Ajustar canais críticos|Reavaliar metas SMART|Orçamento do mês + poupança ≥10%|Verificar pelos, cabelo, dentista e check-up')],
+diario:[S('Diário','Satisfação (/10)|Sono (h)|Água (L)|Treino|Estudo (tópico + % acerto)|Erros (canal + PASS)|Feedback social|Gasto do dia (R$)|Conversa profunda?|Propósito/sentido|Nota livre')],
+dq:[S('Revisão semanal','Qual canal evoluiu mais? Qual estagnou? Por quê?|O que funcionou: recuperação, espaçamento ou intercalação?|O que foi passivo e deve ser cortado?|O que vou testar na próxima semana?|PASS: onde falhei?|Estou treinando os 2–4 canais certos?|Qual ferramenta usei e qual não usei?|Tempo real vs. planejado?|Placar: canais treinados, erros por canal, % no simulado, canal que mais falhou e mais evoluiu')],
+mq:[S('Revisão mensal','Metas SMART ainda fazem sentido?|Canais críticos mudaram?|Alguma ferramenta sem uso?|O padrão de erros mudou?|Fotos: evolução visível?|Satisfação ≥7/10? Se não, por quê?|O que testar no próximo mês?')]};
+const REF={'Prioridade (cortar de baixo para cima)':'1 Sono · 2 Água · 3 Refeições · 4 Higiene bucal (nunca cortar)\n5 Mewing/respiração · 6 Skincare · 7 Revisão · 8 Aeróbico · 9 Orofaciais · 10 Estudo · 11 Vocalização · 12 Massagem · 13 Cabelo/extras','Retomada após falha':'Semanas 1 a 4: 25% → 50% → 75% → 100%. Nunca voltar direto em 100%.','Diagnóstico do erro (A1 e A3)':'Sabia mas não lembrei: Gr · Esqueci um passo: Gwm · Não visualizei: Gv · Não entendi o texto: Grw/Gc · Errei a conta: Gq · Fora do tempo: Gps\nAtenção: blocos de 25–50 min sem notificações · Planejamento: plano em 1 linha · Simultâneo: mapas · Sucessivo: passo a passo','Agendamento e decisão':'D1 responder · D3 explicar · D7 problemas novos · D15 ensinar · D30 simulado\n<70% repetir · 70–85% subir · >85% espaçar · 3× ≥85%: dominado\nCanal que falha 3× na semana vira prioridade (10 min/dia).','Base de saúde':'Água 2–3L · Sono 7–9h · Proteína 1,6–2,4 g/kg em 3–5 refeições · Fibras 25–30g','Notas pessoais':''};
+let D={};try{D=JSON.parse(localStorage.getItem('mp1'))||{}}catch(e){}
+let n=0;const uid=()=>Date.now().toString(36)+(n++);
+D.days||={};D.err||=[];D.ref||=REF;D.def||='bom';
+D.L||=Object.fromEntries(Object.entries(BASE).map(([k,v])=>[k,v.map(([t,a],i)=>({t,i:a.map(x=>({id:x,x}))}))]));
+let ok=true;const save=()=>{try{localStorage.setItem('mp1',JSON.stringify(D))}catch(e){ok=false}};
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),P=s=>new Date(s+'T12:00'),add=(s,k)=>{const d=P(s);d.setDate(d.getDate()+k);return iso(d)};
+let today=iso(new Date()),sel=today,edit=false,tab='dia',msg='';
+const day=s=>D.days[s]||{c:{},v:{}},mk=()=>D.days[sel]||={c:{},v:{}},lv=s=>day(s).l||D.def;
+const keys=s=>{const l=lv(s),w=P(s).getDay();if(l=='zero')return[];return[l,...(w==6?['sab']:w==0?['dom',...(P(s).getDate()<8?['mes']:[])]:['semana'])]};
+const live=(i,s)=>(!i.f||i.f<=s)&&(!i.u||s<i.u);
+const pct=s=>{let a=0,b=0;keys(s).forEach(k=>D.L[k].forEach(g=>g.i.forEach(i=>{if(live(i,s)){b++;if(day(s).c[i.id])a++}})));return[a,b]};
+const E=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+const B=(t,f,on)=>{const b=E('button',{textContent:t,onclick:f});if(on!==undefined)b.setAttribute('aria-pressed',on);return b};
+const R=(...c)=>E('div',{className:'row'},...c);
+const go=()=>{save();draw()};
+function list(k,fields){return D.L[k].flatMap((g,gi)=>{const items=g.i.filter(i=>live(i,sel));
+if(edit)return[E('div',{className:'ed'},E('input',{value:g.t,ariaLabel:'Nome da seção',oninput:e=>{g.t=e.target.value;save()}})),...items.map(i=>E('div',{className:'ed'},E('input',{value:i.x,ariaLabel:'Item',oninput:e=>{i.x=e.target.value;save()}}),B('Tirar',()=>{i.u=sel;go()}))),R(B('Adicionar item',()=>{g.i.push({id:uid(),x:'',f:sel});go()}))];
+if(!items.length)return[];
+return[E('h2',{textContent:g.t}),...items.map(i=>{if(fields)return E('label',{className:'f'},i.x,E('textarea',{value:day(sel).v[i.id]||'',oninput:e=>{mk().v[i.id]=e.target.value;save()}}));
+return E('label',{className:'it'},E('input',{type:'checkbox',checked:!!day(sel).c[i.id],onchange:e=>{mk().c[i.id]=e.target.checked;go()}}),E('span',{textContent:i.x}))})]})}
+function draw(){const m=document.querySelector('main'),y=scrollY;m.textContent='';const d=P(sel),w=d.getDay(),t=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+m.append(R(...[['dia','Dia'],['erros','Erros'],['guia','Guia']].map(([k,l])=>B(l,()=>{tab=k;draw()},tab==k))));
+if(!ok)m.append(E('p',{textContent:'Este navegador não está salvando. Use o backup na aba Guia.'}));
+if(tab=='dia'){const mon=add(sel,-((w+6)%7));
+m.append(E('h1',{textContent:t[0].toUpperCase()+t.slice(1)+(sel==today?' (hoje)':'')}),R(B('Semana anterior',()=>{sel=add(sel,-7);draw()}),B('Hoje',()=>{sel=today;draw()}),B('Próxima',()=>{sel=add(sel,7);draw()}),E('input',{type:'date',value:sel,ariaLabel:'Escolher data',onchange:e=>{if(e.target.value){sel=e.target.value;draw()}}})));
+m.append(E('div',{id:'week'},...[...'STQQSSD'].map((c,k)=>{const s=add(mon,k),[a,b]=pct(s),x=B(c+' '+P(s).getDate(),()=>{sel=s;draw()},s==sel);x.style.setProperty('--p',(b?a/b*100:0)+'%');return x})));
+m.append(R(...[['perfeito','Perfeito'],['bom','Bom'],['minimo','Mínimo'],['zero','Zero']].map(([k,l])=>B(l,()=>{mk().l=k;go()},lv(sel)==k))));
+const[a,b]=pct(sel);m.append(E('progress',{max:b||1,value:a}),E('small',{textContent:a+' de '+b+' feitos'}),R(B(edit?'Concluir edição':'Editar listas',()=>{edit=!edit;draw()},edit)));
+if(edit)m.append(E('small',{textContent:'Itens adicionados ou tirados valem a partir desta data. Mudar o texto vale para todas.'}));
+if(lv(sel)=='zero')m.append(E('p',{textContent:'Dia Zero. Anote no diário e retome amanhã.'}));
+keys(sel).forEach(k=>{m.append(...list(k));if(edit)m.append(R(B('Nova seção',()=>{D.L[k].push({t:'Nova seção',i:[]});go()})))});
+if(lv(sel)!='zero'){if(w==0){m.append(...list('dq',1));if(d.getDate()<8)m.append(...list('mq',1))}}
+m.append(...list('diario',1))}
+if(tab=='erros'){m.append(E('h1',{textContent:'Caderno de Erros'}));const f={};
+const F=[['q','Pergunta'],['c','Canal principal (ex.: Gwm)'],['s','Canal secundário'],['o','O que faltou'],['p','PASS'],['a','Ação corretiva']];
+F.forEach(([k,l])=>m.append(E('div',{className:'ed'},f[k]=E('input',{placeholder:l,ariaLabel:l}))));
+m.append(R(B('Anotar erro',()=>{if(!f.q.value)return;const o={d:today};F.forEach(([k])=>o[k]=f[k].value.trim());D.err.unshift(o);go()})));
+const c={};D.err.filter(e=>e.d>add(today,-7)&&e.c).forEach(e=>{const k=e.c.toLowerCase();c[k]=(c[k]||0)+1});
+Object.entries(c).forEach(([k,v])=>m.append(E('p',{textContent:k.toUpperCase()+': '+v+' em 7 dias'+(v>2?'. Prioridade: treinar 10 min por dia.':'')})));
+D.err.forEach((e,i)=>m.append(R(E('span',{textContent:[e.d.split('-').reverse().join('/'),...F.map(([k])=>e[k])].filter(Boolean).join(' | ')}),B('Apagar',()=>{D.err.splice(i,1);go()}))))}
+if(tab=='guia'){m.append(E('h1',{textContent:'Guia rápido'}),E('small',{textContent:'Os textos podem ser editados.'}));
+for(const k in D.ref)m.append(E('details',{},E('summary',{textContent:k}),E('textarea',{value:D.ref[k],rows:6,ariaLabel:k,oninput:e=>{D.ref[k]=e.target.value;save()}})));
+const bk=E('textarea',{placeholder:'Backup',ariaLabel:'Backup'});
+m.append(E('h2',{textContent:'Backup'}),E('p',{textContent:'Os dados ficam só neste navegador. Para guardar ou levar a outro aparelho, gere o texto, copie e restaure lá.'}),bk,R(B('Gerar backup',()=>{bk.value=JSON.stringify(D);bk.select()}),B('Restaurar',()=>{try{const o=JSON.parse(bk.value);if(!o.L||!o.days)throw 0;D=o;go()}catch(e){bk.value='Texto inválido. Cole o backup completo.'}})))}
+scrollTo(0,y)}
+const tick=()=>{const n=iso(new Date());if(n!=today){if(sel==today)sel=n;today=n;draw()}};
+setInterval(tick,3e4);document.addEventListener('visibilitychange',tick);draw();
+</script></body></html>
